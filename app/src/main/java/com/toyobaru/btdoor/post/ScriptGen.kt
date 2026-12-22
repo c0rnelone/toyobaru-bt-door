@@ -4,9 +4,18 @@ package com.toyobaru.btdoor.post
  * Generadores del canal post-exploit (puro JVM, testeable):
  *  - wifiJoinRounds: cadena de comandos ≤55 chars (system() del exploit lo
  *    exige: ≤56 con NUL) para que la HU entre al hotspot del móvil.
- *  - setupSh: script de live-door PERSISTENTE (authorized_keys, sshd.socket,
- *    firewall 5657, WiFi persistente). La regla de oro (backup full verificado
- *    antes) vive en el plan de banco, no en el código.
+ *  - setupSh: script de live-door PERSISTENTE (authorized_keys en /home/root,
+ *    sshd.socket, firewall con re-insert ~15 s, WiFi persistente).
+ *
+ * Evidencia 22-dic incorporada (rootfs v14 local + Toyobaru-Wide-Open
+ * rmroller/hp3721, hardware 2023 TG1CMM160-770):
+ *  - home real de root = /home/root (/root es symlink; passwd home=/home/root).
+ *  - sshd.socket/sshd@.service existen pero NO habilitados; host keys en imagen.
+ *  - sshd_config stock: PermitRootLogin no; AuthorizedKeysFile .ssh/authorized_keys.
+ *  - El filtrado runtime real es un blob libiptc (tcf_network_manager) que
+ *    re-sobrescribe reglas → la persistencia eficaz es re-insert periódico
+ *    (~15 s) tipo gr86-ssh-firewall de rmroller.
+ * La regla de oro (backup full verificado antes) vive en el plan de banco.
  */
 object ScriptGen {
     const val CMD_MAX = 55 // system(): ≤55 chars + NUL ≤ 56 (0x38)
@@ -76,27 +85,61 @@ object ScriptGen {
     /**
      * setup.sh de live-door. Hechos [V] 22-dic en rootfs v14: sshd.socket +
      * sshd@.service existen en /lib/systemd/system pero NO están habilitados;
-     * /root/.ssh no existe; host keys de sshd ya en imagen; el vendor DROPpea
-     * 5657 (en unidad real lo gestiona la cadena 68RG).
+     * home real de root = /home/root (/root symlink); host keys de sshd ya en
+     * imagen; sshd_config stock PermitRootLogin no. Firewall runtime real =
+     * blob libiptc (tcf_network_manager) [V 22-dic rmroller] → unidad de
+     * re-insert ~15 s en vez de iptables one-shot.
      */
     fun setupSh(cfg: WifiConfig, pubkey: String): String {
         validatePubkey(pubkey)?.let { throw IllegalArgumentException("pubkey inválida: $it") }
         return """#!/bin/sh
 # BT Door setup.sh — live-door PERSISTENTE (generado por la app)
 # Regla de oro: backup full verificado ANTES de ejecutar esta ruta.
+# Evidencia 22-dic: tras flash ambos slots A/B quedan espejados (sin slot stock
+# de recuperación) — el backup es el único plan.
 echo "[setup] inicio"
-mkdir -p /root/.ssh
-echo '$pubkey' >> /root/.ssh/authorized_keys
-chmod 700 /root/.ssh
-chmod 600 /root/.ssh/authorized_keys
+# home real de root = /home/root [V 22-dic rootfs v14: /root es symlink, passwd home=/home/root]
+mkdir -p /home/root/.ssh
+echo '$pubkey' >> /home/root/.ssh/authorized_keys
+chmod 700 /home/root/.ssh
+chmod 600 /home/root/.ssh/authorized_keys
 # sshd.socket existe en la imagen pero NO está habilitado [V 22-dic rootfs v14]
 systemctl enable sshd.socket 2>/dev/null || ln -sf /lib/systemd/system/sshd.socket /etc/systemd/system/sockets.target.wants/sshd.socket
 systemctl start sshd.socket 2>/dev/null || /usr/sbin/sshd -p 5657 -o PermitRootLogin=yes &
-# firewall: el vendor DROPpea 5657 (en unidad real lo gestiona la cadena 68RG)
-iptables -I INPUT -p tcp --dport 5657 -j ACCEPT 2>/dev/null || busybox iptables -I INPUT -p tcp --dport 5657 -j ACCEPT 2>/dev/null || echo "[setup] AVISO: sin iptables — firewall [GAP banco]"
+# Firewall: el filtrado runtime real es un blob libiptc (tcf_network_manager) que
+# re-sobrescribe reglas [V 22-dic rmroller] → persistencia = re-insert cada ~15 s
+# (patrón gr86-ssh-firewall de rmroller, adaptado con fallback busybox).
+cat > /usr/bin/toyobaru-ssh-firewall.sh <<'EOFSH'
+#!/bin/sh
+while true; do
+  /usr/sbin/iptables -C INPUT -p tcp --dport 5657 -j ACCEPT 2>/dev/null || /usr/sbin/iptables -I INPUT 1 -p tcp --dport 5657 -j ACCEPT 2>/dev/null
+  /usr/sbin/iptables -C INPUT -p icmp -j ACCEPT 2>/dev/null || /usr/sbin/iptables -I INPUT 1 -p icmp -j ACCEPT 2>/dev/null
+  /usr/sbin/ip6tables -C INPUT -p tcp --dport 5657 -j ACCEPT 2>/dev/null || /usr/sbin/ip6tables -I INPUT 1 -p tcp --dport 5657 -j ACCEPT 2>/dev/null
+  busybox iptables -C INPUT -p tcp --dport 5657 -j ACCEPT 2>/dev/null || busybox iptables -I INPUT 1 -p tcp --dport 5657 -j ACCEPT 2>/dev/null
+  busybox iptables -C INPUT -p icmp -j ACCEPT 2>/dev/null || busybox iptables -I INPUT 1 -p icmp -j ACCEPT 2>/dev/null
+  sleep 15
+done
+EOFSH
+chmod 755 /usr/bin/toyobaru-ssh-firewall.sh
+cat > /etc/systemd/system/toyobaru-ssh-firewall.service <<'EOFS'
+[Unit]
+Description=BT Door keep SSH 5657 open (supera reload libiptc del vendor)
+After=firewall.service tcf_network_manager.service tcf_smartphone_networkmanager.service network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/toyobaru-ssh-firewall.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOFS
+systemctl enable toyobaru-ssh-firewall.service 2>/dev/null || ln -sf /etc/systemd/system/toyobaru-ssh-firewall.service /etc/systemd/system/multi-user.target.wants/toyobaru-ssh-firewall.service
+systemctl start toyobaru-ssh-firewall.service 2>/dev/null || nohup /usr/bin/toyobaru-ssh-firewall.sh >/dev/null 2>&1 &
 # WiFi persistente: conf a /data + unidad de arranque
 if [ -f ${cfg.confPath} ]; then cp ${cfg.confPath} /data/wifi.conf; echo "[setup] wifi conf -> /data/wifi.conf"; else echo "[setup] AVISO: ${cfg.confPath} no existe — wifi no persistente"; fi
-cat > /lib/systemd/system/wifi-join.service <<'EOFS'
+cat > /lib/systemd/system/wifi-join.service <<'EOFW'
 [Unit]
 Description=BT Door wifi join persistente
 After=network.target
@@ -108,7 +151,7 @@ ExecStart=/bin/sh -c 'wpa_supplicant -B -i mlan0 -c /data/wifi.conf || wpa_suppl
 
 [Install]
 WantedBy=multi-user.target
-EOFS
+EOFW
 systemctl enable wifi-join.service 2>/dev/null || ln -sf /lib/systemd/system/wifi-join.service /etc/systemd/system/multi-user.target.wants/wifi-join.service
 echo "[setup] fin — tras reboot: SSH root en :5657 (live-door)"
 """

@@ -34,6 +34,12 @@ class Iap2Session(private val link: RfcommLink, private val log: (String) -> Uni
     var initiateDetect = false // por defecto esperas el DETECT de la HU
     var echoDetect = true
     var synAckMirror = true
+
+    /** Control byte de los DATA salientes. 0x40 = ACK|data (skill: «DATA=0x40 puro»);
+     *  0x00 = data pura (orangecar packet.rs Data=0x00 + ESP32 rmroller).
+     *  Arbitraje fino PENDIENTE (banco fase C, A/B vía UI) — el wire de esta HU nunca
+     *  se validó: el harness VM probó solo la capa FT in-process. */
+    @Volatile var dataControl = Iap2Link.CTRL_ACK
     var onSessionData: ((Int, ByteArray) -> Unit)? = null
     var onStateChanged: ((State) -> Unit)? = null
 
@@ -63,7 +69,7 @@ class Iap2Session(private val link: RfcommLink, private val log: (String) -> Uni
         setState(State.DETECT)
         if (initiateDetect) scheduleDetectRetry()
         log("iAP2 session: DETECT (initiateDetect=$initiateDetect echoDetect=$echoDetect " +
-            "synAckMirror=$synAckMirror ftSessionId=$ftSessionId)")
+            "synAckMirror=$synAckMirror ftSessionId=$ftSessionId dataControl=0x${Iap2Link.hex2(dataControl)})")
     }
 
     fun stop() {
@@ -231,8 +237,10 @@ class Iap2Session(private val link: RfcommLink, private val log: (String) -> Uni
             val nums = payload.joinToString(",") { Iap2Link.hex2(it.toInt()) }
             log("RX EAK nums=[$nums] (retransmisión simplificada: RFCOMM ya es confiable)")
         }
-        // DATA: control bits ⊆ {ACK} con payload (0x40 puro según orangecar/catplay)
-        if ((ctrl and Iap2Link.CTRL_ACK.inv()) == 0 && payload.isNotEmpty()) {
+        // DATA: cualquier paquete con payload que no sea EAK (SYN/RST ya retornaron arriba).
+        // Acepta control 0x00 (data pura: orangecar/ESP32) y 0x40 (ACK|data: skill);
+        // el byte exacto que usa la HU es [GAP wire — banco fase C].
+        if ((ctrl and Iap2Link.CTRL_EAK) == 0 && payload.isNotEmpty()) {
             handleData(hdr, payload)
         }
         if (cumAckCount >= lsp.maxAck) {
@@ -313,7 +321,7 @@ class Iap2Session(private val link: RfcommLink, private val log: (String) -> Uni
             val end = minOf(off + lsp.maxLen, payload.size)
             val chunk = payload.copyOfRange(off, end)
             val newSeq = Iap2Link.signedAdd(sentPsn, 1)
-            val p = Iap2Link.encode(Iap2Link.CTRL_ACK, newSeq, lastReceivedPsn, sessionId, chunk)
+            val p = Iap2Link.encode(dataControl, newSeq, lastReceivedPsn, sessionId, chunk)
             val ok = synchronized(sendLock) { link.send(p) }
             if (!ok) return false
             sentPsn = newSeq

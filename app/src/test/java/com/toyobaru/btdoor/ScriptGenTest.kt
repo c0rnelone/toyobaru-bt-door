@@ -67,6 +67,14 @@ class ScriptGenTest {
         assertTrue(sh.contains("wifi-join.service"))
         assertTrue(sh.contains("iptables"))
         assertTrue(sh.startsWith("#!/bin/sh"))
+        // wo-2 (22-dic): home real /home/root + firewall re-insert ~15 s (blob libiptc)
+        assertTrue(sh.contains("/home/root/.ssh"))
+        assertTrue(sh.contains("toyobaru-ssh-firewall"))
+        assertTrue(sh.contains("sleep 15"))
+        assertTrue(sh.contains("iptables -I INPUT 1 -p tcp --dport 5657 -j ACCEPT"))
+        assertTrue(sh.contains("Restart=always"))
+        assertTrue(sh.contains("tcf_network_manager"))
+        assertTrue(sh.contains("busybox"))
     }
 
     @Test

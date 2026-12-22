@@ -197,6 +197,16 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
+        <EditText
+            android:id="@+id/et_datactrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="DATA ctrl hex: 40=ACK|data (skill) · 00=data pura (orangecar/ESP32)"
+            android:text="40"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:inputType="text" />
+
         <!-- ═══ EXPLOIT ═══ -->
         <TextView
             android:layout_width="match_parent"

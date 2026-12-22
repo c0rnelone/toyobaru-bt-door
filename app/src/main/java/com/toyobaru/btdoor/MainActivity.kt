@@ -41,6 +41,7 @@ class MainActivity : Activity() {
     private lateinit var etCommand: EditText
     private lateinit var etSystem: EditText
     private lateinit var etGroom: EditText
+    private lateinit var etDataCtrl: EditText
     private lateinit var etAttempts: EditText
     private lateinit var etSsid: EditText
     private lateinit var etPsk: EditText
@@ -133,6 +134,7 @@ class MainActivity : Activity() {
         etCommand = findViewById(R.id.et_command)
         etSystem = findViewById(R.id.et_system)
         etGroom = findViewById(R.id.et_groom)
+        etDataCtrl = findViewById(R.id.et_datactrl)
         etAttempts = findViewById(R.id.et_attempts)
         etSsid = findViewById(R.id.et_ssid)
         etPsk = findViewById(R.id.et_psk)
@@ -230,6 +232,14 @@ class MainActivity : Activity() {
         }
         findViewById<Button>(R.id.btn_start_session).setOnClickListener {
             if (!link.running) log("AVISO: sin socket RFCOMM conectado — la sesión no tendrá pipe")
+            val dc = etDataCtrl.text.toString().trim().removePrefix("0x").removePrefix("0X")
+                .toIntOrNull(16)
+            if (dc != null && dc in 0..255) {
+                session.dataControl = dc
+                log("dataControl DATA = 0x${Iap2Link.hex2(dc)}")
+            } else {
+                log("dataControl hex inválido ('$dc') — se mantiene 0x${Iap2Link.hex2(session.dataControl)}")
+            }
             sessionActive = true
             session.start()
         }
