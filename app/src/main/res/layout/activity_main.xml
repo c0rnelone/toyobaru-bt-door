@@ -10,427 +10,907 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <!-- ═══ CONEXIÓN ═══ -->
+        <!-- ═══ CABECERA / PROGRESO ═══ -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Conexión BT"
+            android:text="BT Door — asistente de experimento BT"
             android:textStyle="bold"
-            android:textSize="16sp"
-            android:paddingTop="8dp" />
+            android:textSize="17sp" />
 
-        <Spinner
-            android:id="@+id/spinner_devices"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <LinearLayout
+        <TextView
+            android:id="@+id/tv_progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:text="Paso 1"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:paddingTop="4dp" />
 
-            <Button
-                android:id="@+id/btn_refresh_devices"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Pareados" />
+        <ProgressBar
+            android:id="@+id/pb_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="14" />
 
-            <Button
-                android:id="@+id/btn_pair_settings"
-                android:layout_width="0dp"
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#BDBDBD"
+            android:paddingTop="6dp" />
+
+        <!-- ═══ PASO 1: PREPARACIÓN ═══ -->
+        <LinearLayout
+            android:id="@+id/step_prep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/st_prep"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Ajustes BT" />
+                android:text="⬜ Pendiente"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:paddingTop="8dp" />
+
+            <TextView
+                android:id="@+id/ti_prep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp"
+                android:textIsSelectable="true"
+                android:paddingTop="4dp" />
+
+            <CheckBox
+                android:id="@+id/cb_prep_parada"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Coche parado / banco, contacto ON (ACC), motor parado"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cb_prep_movil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Móvil cerca de la radio y con batería"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cb_prep_ramonly"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entiendo: RAM-only, la app nunca flashea, sin persistencia sin backup"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/th_prep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:paddingTop="4dp" />
         </LinearLayout>
 
+        <!-- ═══ PASO 2: EMPAREJAR ═══ -->
         <LinearLayout
+            android:id="@+id/step_pair"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:visibility="gone">
 
-            <Button
-                android:id="@+id/btn_listen_caff"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/st_pair"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Escucha …cacaff" />
+                android:text="⬜ Pendiente"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:paddingTop="8dp" />
 
-            <Button
-                android:id="@+id/btn_listen_cafe"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/ti_pair"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Escucha …cafe" />
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp"
+                android:textIsSelectable="true"
+                android:paddingTop="4dp" />
+
+            <CheckBox
+                android:id="@+id/cb_pair_pairing"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Emparejado en móvil y radio (aceptado en las dos pantallas)"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cb_pair_seleccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Radio seleccionada en la lista (automático al seleccionar)"
+                android:textSize="13sp" />
+
+            <Spinner
+                android:id="@+id/spinner_devices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="4dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_pair_settings"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Abrir ajustes BT"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btn_refresh_devices"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Actualizar pareados"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/th_pair"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:paddingTop="4dp" />
+        </LinearLayout>
+
+        <!-- ═══ PASO 3: CANAL ═══ -->
+        <LinearLayout
+            android:id="@+id/step_canal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/st_canal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⬜ Pendiente"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:paddingTop="8dp" />
+
+            <TextView
+                android:id="@+id/ti_canal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp"
+                android:textIsSelectable="true"
+                android:paddingTop="4dp" />
 
             <Button
                 android:id="@+id/btn_probe_uuids"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Sonda UUIDs" />
+                android:text="🔎 Sonda UUIDs (recomendado primero)" />
+
+            <Button
+                android:id="@+id/btn_connect_winner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Conectar con UUID ganador"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_listen_caff"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Escucha …cacaff"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btn_listen_cafe"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Escucha …cafe"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btn_disconnect"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Desconectar"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_conn_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="desconectado"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cb_canal_conectado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Canal conectado (el estado pone «conectado» — automático)"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cb_canal_sin_resultado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sondeado/escuchado sin resultado — evidencia registrada en el log"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btn_adv_canal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚙ Opciones avanzadas"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/ll_adv_canal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/et_custom_uuids"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="UUIDs custom (separados por coma)"
+                    android:textSize="12sp"
+                    android:inputType="text" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/et_channel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="Canal RFCOMM"
+                        android:inputType="number"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btn_connect_channel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Conectar canal"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="La conexión por canal numérico usa una API oculta de Android: solo en teléfono de pruebas con «adb shell settings put global hidden_api_policy 1» (nunca distribuir así)."
+                    android:textSize="10sp"
+                    android:textStyle="italic" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/th_canal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:paddingTop="4dp" />
         </LinearLayout>
 
-        <EditText
-            android:id="@+id/et_custom_uuids"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="UUIDs custom (separados por coma)"
-            android:textSize="12sp"
-            android:inputType="text" />
-
+        <!-- ═══ PASO 4: DETECT + SESIÓN ═══ -->
         <LinearLayout
+            android:id="@+id/step_sesion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:visibility="gone">
 
-            <EditText
-                android:id="@+id/et_channel"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/st_sesion"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="Canal RFCOMM (hidden API)"
-                android:inputType="number"
+                android:text="⬜ Pendiente"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:paddingTop="8dp" />
+
+            <TextView
+                android:id="@+id/ti_sesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp"
+                android:textIsSelectable="true"
+                android:paddingTop="4dp" />
+
+            <Button
+                android:id="@+id/btn_send_detect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enviar DETECT (FF 55 02 00 EE 10)"
                 android:textSize="12sp" />
 
-            <Button
-                android:id="@+id/btn_connect_channel"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Conectar canal" />
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_start_session"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Iniciar sesión"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btn_stop_session"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Parar sesión"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <CheckBox
+                android:id="@+id/cb_initiate_detect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="El móvil envía DETECT (márcalo si la radio no lo envía)"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_session_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="sesión: IDLE"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cb_sesion_normal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sesión alcanzó NORMAL (automático)"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cb_sesion_sin_normal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="DETECT/sesión probados sin llegar a NORMAL — RX registrado"
+                android:textSize="13sp" />
 
             <Button
-                android:id="@+id/btn_disconnect"
-                android:layout_width="0dp"
+                android:id="@+id/btn_adv_sesion"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Cerrar" />
+                android:text="⚙ Opciones avanzadas"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/ll_adv_sesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/et_hex_tx"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="hex crudo TX (p. ej. FF 55 02 00 EE 10)"
+                        android:textSize="12sp"
+                        android:fontFamily="monospace"
+                        android:inputType="text" />
+
+                    <Button
+                        android:id="@+id/btn_send_hex"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Enviar"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/et_datactrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="DATA ctrl hex: 40=ACK|data (skill) · 00=data pura (orangecar/ESP32) — arbitraje fase C"
+                    android:text="40"
+                    android:textSize="12sp"
+                    android:fontFamily="monospace"
+                    android:inputType="text" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/th_sesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:paddingTop="4dp" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_conn_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="desconectado"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <!-- ═══ PIPE CRUDO ═══ -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Pipe crudo (hex)"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:paddingTop="8dp" />
-
+        <!-- ═══ PASO 5: EXPLOIT ═══ -->
         <LinearLayout
+            android:id="@+id/step_exploit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/st_exploit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⬜ Pendiente"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:paddingTop="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚠ RAM-only — unidad propia y parada. Sin persistencia sin backup verificado."
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:paddingTop="4dp" />
+
+            <TextView
+                android:id="@+id/ti_exploit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp"
+                android:textIsSelectable="true"
+                android:paddingTop="4dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_preset_sshd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="sshd root :5657"
+                    android:textSize="10sp" />
+
+                <Button
+                    android:id="@+id/btn_preset_marker"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="marker (inofensivo)"
+                    android:textSize="10sp" />
+
+                <Button
+                    android:id="@+id/btn_preset_id"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="id &gt; fichero"
+                    android:textSize="10sp" />
+            </LinearLayout>
 
             <EditText
-                android:id="@+id/et_hex_tx"
-                android:layout_width="0dp"
+                android:id="@+id/et_command"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="FF 55 02 00 EE 10"
+                android:hint="comando system() ≤55 caracteres"
                 android:textSize="12sp"
                 android:fontFamily="monospace"
                 android:inputType="text" />
 
-            <Button
-                android:id="@+id/btn_send_hex"
-                android:layout_width="wrap_content"
+            <CheckBox
+                android:id="@+id/cb_exploit_seguro"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Enviar" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/btn_send_detect"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Enviar DETECT FF 55 02 00 EE 10" />
-
-        <!-- ═══ SESIÓN iAP2 ═══ -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Sesión iAP2 (estructurado)"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:paddingTop="8dp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+                android:text="Confirmado: unidad propia, coche parado, RAM-only"
+                android:textSize="13sp" />
 
             <Button
-                android:id="@+id/btn_start_session"
-                android:layout_width="0dp"
+                android:id="@+id/btn_run_exploit"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Iniciar (eco/SYN)" />
+                android:text="🚀 Ejecutar cadena FT" />
 
-            <Button
-                android:id="@+id/btn_stop_session"
-                android:layout_width="0dp"
+            <TextView
+                android:id="@+id/tv_exploit_status"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Parar" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tv_session_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="sesión: IDLE"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/et_datactrl"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="DATA ctrl hex: 40=ACK|data (skill) · 00=data pura (orangecar/ESP32)"
-            android:text="40"
-            android:textSize="12sp"
-            android:fontFamily="monospace"
-            android:inputType="text" />
-
-        <!-- ═══ EXPLOIT ═══ -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Exploit FT (harness port)"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:paddingTop="8dp" />
-
-        <EditText
-            android:id="@+id/et_command"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="comando system() ≤55 chars"
-            android:textSize="12sp"
-            android:fontFamily="monospace"
-            android:inputType="text" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <EditText
-                android:id="@+id/et_system"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:hint="&amp;system hex"
-                android:text="3890e3f500"
+                android:text=""
                 android:textSize="12sp"
-                android:fontFamily="monospace"
-                android:inputType="text" />
+                android:textStyle="bold" />
 
-            <EditText
-                android:id="@+id/et_groom"
-                android:layout_width="0dp"
+            <Button
+                android:id="@+id/btn_adv_expl"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="groom"
-                android:text="200"
-                android:inputType="number"
-                android:textSize="12sp" />
+                android:text="⚙ Opciones avanzadas"
+                android:textSize="11sp" />
 
-            <EditText
-                android:id="@+id/et_attempts"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:id="@+id/ll_adv_expl"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="intentos"
-                android:text="3"
-                android:inputType="number"
-                android:textSize="12sp" />
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/et_system"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"
+                        android:hint="&amp;system hex"
+                        android:text="3890e3f500"
+                        android:textSize="12sp"
+                        android:fontFamily="monospace"
+                        android:inputType="text" />
+
+                    <EditText
+                        android:id="@+id/et_groom"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="groom"
+                        android:text="200"
+                        android:inputType="number"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/et_attempts"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="intentos"
+                        android:text="3"
+                        android:inputType="number"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Unidad EU: verifica offsets/prelink antes (fase banco). Intentos: en unidad real prueba 10 primero (adyacencia ~45% por intento con logging OFF)."
+                    android:textSize="10sp"
+                    android:textStyle="italic" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/th_exploit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:paddingTop="4dp" />
         </LinearLayout>
 
-        <Button
-            android:id="@+id/btn_run_exploit"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Ejecutar cadena FT" />
-
-        <TextView
-            android:id="@+id/tv_exploit_status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text=""
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <!-- ═══ POST / HOTSPOT ═══ -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Post-exploit (hotspot + scripts)"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:paddingTop="8dp" />
-
-        <TextView
-            android:id="@+id/tv_phone_ips"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="IPs del teléfono: —"
-            android:textSize="12sp" />
-
+        <!-- ═══ PASO 6: POST / ORÁCULO ═══ -->
         <LinearLayout
+            android:id="@+id/step_post"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/st_post"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⬜ Pendiente"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:paddingTop="8dp" />
+
+            <TextView
+                android:id="@+id/ti_post"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp"
+                android:textIsSelectable="true"
+                android:paddingTop="4dp" />
+
+            <TextView
+                android:id="@+id/tv_phone_ips"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="IPs del teléfono: —"
+                android:textSize="12sp" />
 
             <EditText
                 android:id="@+id/et_ssid"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="SSID hotspot"
+                android:hint="SSID del hotspot del móvil"
                 android:textSize="12sp"
                 android:inputType="text" />
 
             <EditText
                 android:id="@+id/et_psk"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="PSK"
+                android:hint="PSK del hotspot"
                 android:textSize="12sp"
                 android:inputType="textPassword" />
-        </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            <Button
+                android:id="@+id/btn_gen_rounds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Generar rounds wifi-join (≤55)"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_rounds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true" />
 
             <EditText
-                android:id="@+id/et_iface"
-                android:layout_width="0dp"
+                android:id="@+id/et_pubkey"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="iface HU"
-                android:text="mlan0"
-                android:textSize="12sp"
+                android:hint="ssh-ed25519 AAAA… (pubkey para authorized_keys)"
+                android:textSize="11sp"
                 android:fontFamily="monospace"
                 android:inputType="text" />
 
             <Button
-                android:id="@+id/btn_gen_rounds"
-                android:layout_width="0dp"
+                android:id="@+id/btn_gen_setup"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:text="Generar setup.sh (live-door)"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_setup_preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="10sp"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/et_port"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="puerto HTTP"
+                    android:text="8000"
+                    android:inputType="number"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btn_server"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Servidor ON"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_server_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
                 android:textSize="11sp"
-                android:text="Generar rounds" />
+                android:fontFamily="monospace"
+                android:textIsSelectable="true" />
+
+            <CheckBox
+                android:id="@+id/cb_post_backup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entiendo: live-door (persistencia) SOLO con backup verificado previo de ESA unidad"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btn_adv_post"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚙ Opciones avanzadas"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/ll_adv_post"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/et_iface"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="iface WiFi de la radio"
+                    android:text="mlan0"
+                    android:textSize="12sp"
+                    android:fontFamily="monospace"
+                    android:inputType="text" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/th_post"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:paddingTop="4dp" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_rounds"
+        <!-- ═══ PASO 7: CIERRE ═══ -->
+        <LinearLayout
+            android:id="@+id/step_cierre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=""
-            android:textSize="11sp"
-            android:fontFamily="monospace"
-            android:textIsSelectable="true" />
+            android:orientation="vertical"
+            android:visibility="gone">
 
-        <EditText
-            android:id="@+id/et_pubkey"
+            <TextView
+                android:id="@+id/st_cierre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⬜ Pendiente"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:paddingTop="8dp" />
+
+            <TextView
+                android:id="@+id/ti_cierre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp"
+                android:textIsSelectable="true"
+                android:paddingTop="4dp" />
+
+            <CheckBox
+                android:id="@+id/cb_cierre_done"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Evidencia registrada (UUID, DETECT RX, estados, intentos, oráculo)"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/th_cierre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:paddingTop="4dp" />
+        </LinearLayout>
+
+        <!-- ═══ NAVEGACIÓN ═══ -->
+        <View
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="ssh-ed25519 AAAA… (pubkey para authorized_keys)"
-            android:textSize="11sp"
-            android:fontFamily="monospace"
-            android:inputType="text" />
+            android:layout_height="1dp"
+            android:background="#BDBDBD"
+            android:paddingTop="8dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingTop="4dp">
 
             <Button
-                android:id="@+id/btn_gen_setup"
+                android:id="@+id/btn_prev"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Generar setup.sh" />
-
-            <EditText
-                android:id="@+id/et_port"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:hint="puerto HTTP"
-                android:text="8000"
-                android:inputType="number"
+                android:text="◀ Anterior"
                 android:textSize="12sp" />
 
             <Button
-                android:id="@+id/btn_server"
+                android:id="@+id/btn_next"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="11sp"
-                android:text="Servidor ON" />
+                android:layout_weight="2"
+                android:text="Siguiente ▶"
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tv_server_log"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text=""
-            android:textSize="11sp"
-            android:fontFamily="monospace"
-            android:textIsSelectable="true" />
-
-        <TextView
-            android:id="@+id/tv_setup_preview"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text=""
-            android:textSize="10sp"
-            android:fontFamily="monospace"
-            android:textIsSelectable="true" />
-
-        <!-- ═══ LOG GLOBAL ═══ -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Log"
-            android:textStyle="bold"
-            android:textSize="16sp"
-            android:paddingTop="8dp" />
-
+        <!-- ═══ LOG ═══ -->
         <Button
-            android:id="@+id/btn_clear_log"
+            android:id="@+id/btn_log_toggle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Limpiar log" />
+            android:text="Ver log ▼"
+            android:textSize="12sp" />
 
-        <TextView
-            android:id="@+id/tv_log"
+        <LinearLayout
+            android:id="@+id/ll_log"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="200dp"
-            android:textSize="10sp"
-            android:fontFamily="monospace"
-            android:textIsSelectable="true" />
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_copy_log"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Copiar log"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btn_clear_log"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Limpiar log"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="200dp"
+                android:textSize="10sp"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

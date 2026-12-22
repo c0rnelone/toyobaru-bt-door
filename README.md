@@ -10,6 +10,29 @@ App Android (**sin root**) para investigar/validar la vía **iAP2 por Bluetooth
 (RFCOMM)** hacia la HU Denso GR86/BRZ, y el canal post-exploit (hotspot WiFi del
 móvil + servidor HTTP de scripts).
 
+## Asistente paso a paso (UX 22-dic)
+
+La UI es un **wizard de 7 pasos** (`guide/WizardState` JVM puro testeable +
+`guide/Steps` con los textos): cada paso explica qué hacer y por qué, tiene
+checks de completación (algunos automáticos al detectarse el evento real),
+avances bloqueados hasta cumplirlos, y pistas contextuales cuando algo falla.
+
+1. **Preparación y seguridad** — coche parado/banco, RAM-only, regla de oro del backup.
+2. **Emparejar móvil ↔ radio** — con acceso directo a ajustes BT y lista de pareados.
+3. **Encontrar el canal** — sonda de UUIDs (con botón de reconectar al UUID ganador),
+   modo escucha …cacaff/…cafe; si nada responde, se documenta como evidencia (gap #1).
+4. **DETECT y sesión iAP2** — prueba cruda del marker + sesión estructurada
+   (modo "el móvil envía DETECT" conmutable), estados visibles hasta NORMAL.
+5. **Exploit (cadena FT)** — presets de comando (sshd/marker/id), diálogo de
+   seguridad confirmado, avanzadas (offsets/groom/intentos) ocultas.
+6. **Oráculo y canal de vuelta (opcional)** — hotspot, rounds wifi-join ≤55,
+   setup.sh + servidor HTTP; la primera petición de la radio se marca como oráculo.
+7. **Evidencia y cierre** — checklist de qué documentar + copiar log al portapapeles.
+
+El progreso (paso actual + checks) persiste entre sesiones (SharedPreferences).
+Las opciones crudas (hex TX, dataControl 0x40/0x00, canales hidden API) quedan
+en secciones "⚙ Opciones avanzadas" plegables por paso.
+
 ## Arquitectura
 
 - `bt/RfcommLink` — conexión RFCOMM (sonda de UUIDs, modo escucha, canal por hidden

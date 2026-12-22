@@ -24,6 +24,8 @@ class RfcommLink(private val ctx: Context, private val log: (String) -> Unit) {
         private set
     var onBytes: ((ByteArray) -> Unit)? = null
     var onDisconnected: (() -> Unit)? = null
+    /** Se invoca cuando cualquier vía (connect/listen/hidden) establece socket. */
+    var onConnected: (() -> Unit)? = null
     private var readThread: Thread? = null
 
     @SuppressLint("MissingPermission")
@@ -112,6 +114,7 @@ class RfcommLink(private val ctx: Context, private val log: (String) -> Unit) {
 
     private fun startReadLoop(input: InputStream) {
         running = true
+        onConnected?.invoke()
         readThread = Thread {
             val buf = ByteArray(4096)
             try {
