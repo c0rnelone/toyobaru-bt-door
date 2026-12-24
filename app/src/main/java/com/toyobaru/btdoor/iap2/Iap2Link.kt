@@ -12,7 +12,7 @@ package com.toyobaru.btdoor.iap2
  *    trailer de checksum de payload, validación suma==0.
  *  - wiomoc/iap2 link_layer.py: LSP '>BBHHHBB' + sesiones de 3 B, máquina
  *    SYN/ACK/EAK, sesiones Control 0x0A / EA 0x0B.
- * Repo PRIVADO — sin distribución.
+ * Distribuido bajo GPL-3 (ver LICENSE en la raíz).
  */
 object Iap2Link {
     /** Marker de detección oficial iAP2 (único con FF 55; el resto FF 5A). */

@@ -1,10 +1,9 @@
 # toyobaru-bt-door
 
-⚠️ **Repo PRIVADO** — contiene lógica de exploit (porte del harness privado).
-**Nunca publicar** en repos públicos (`c0rnelone/Toyobaru-*` = documentación a nivel
-mecanismo, sin código de payload). Uso: unidad propia, coche parado. RAM-only en
-coche. **Regla de oro**: backup full verificado antes de live-door (fase F del plan
-de banco).
+> **Investigación right-to-repair sobre unidad propia** (Denso GR86/BRZ).
+> Uso: unidad propia, coche parado. RAM-only en coche. **Regla de oro**:
+> backup full verificado antes de live-door (fase F del plan de banco).
+> Licencia: **GPL-3** — el porte del wire FT deriva de `usenocturne/iap2-rs` (GPL-3).
 
 App Android (**sin root**) para investigar/validar la vía **iAP2 por Bluetooth
 (RFCOMM)** hacia la HU Denso GR86/BRZ, y el canal post-exploit (hotspot WiFi del
@@ -69,9 +68,8 @@ en secciones "⚙ Opciones avanzadas" plegables por paso.
 ## Estado
 
 MVP local — tests JVM (codec link, datagramas FT, generadores, servidor HTTP) +
-`assembleDebug` OK. **NO validada contra HU real**: los gaps de banco están en
-`~/fw-intake/gr86/SESION-BT-BANCO-PLAN-2026-12-22.md` (SDP/canal, framing,
-auth, sobre FT, re-trigger, logging-adyacencia).
+`assembleDebug` OK. **NO validada contra HU real**: gaps de banco pendientes
+(SDP/canal, framing, auth, sobre FT, re-trigger, logging-adyacencia).
 
 ## Build
 
@@ -86,6 +84,6 @@ JDK 21 (`org.gradle.java.home` en gradle.properties) + Android SDK 34.
 
 - Solo para investigación en unidad propia. En coche: RAM-only, sin persistencia
   hasta decisión explícita; la live-door (fase F) es persistente → backup antes.
-- El código de exploit (datagramas FT, offsets, runner) vive SOLO aquí (privado).
+- La documentación a nivel mecanismo vive en el repo público `Toyobaru-Infotainment-Turbo`; este repo añade la implementación de referencia (GPL-3).
 - La vía T2 del repo `toyobaru-installer` hereda esta investigación (RFCOMM HU
   sin UUIDs estándar en guest — ver doc de investigación 21-dic).

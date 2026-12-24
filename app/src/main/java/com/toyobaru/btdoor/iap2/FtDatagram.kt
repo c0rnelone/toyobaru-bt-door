@@ -10,7 +10,7 @@ package com.toyobaru.btdoor.iap2
  * malloc(1)) → B: create adyacente detrás de A_buf → continuación a A con
  * P2>=E (clamp copia 0x7f): B+0x00=comando, B+0x38=&system (LE), B+0x58=estado 5
  * → success a B → case 5 → system(B).
- * Repo PRIVADO — sin distribución.
+ * Distribuido bajo GPL-3 (ver LICENSE en la raíz).
  */
 object FtDatagram {
     const val T_DATA = 0x00
