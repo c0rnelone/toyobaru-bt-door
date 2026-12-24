@@ -166,7 +166,7 @@ class Iap2Session(private val link: RfcommLink, private val log: (String) -> Uni
             if (data.size - i < Iap2Link.HEADER_SIZE) break // esperar más bytes
             val hdr = Iap2Link.decodeHeader(data.copyOfRange(i, i + Iap2Link.HEADER_SIZE))
             if (hdr == null) {
-                log("RX header inválido (checksum/SOP) en offset $i — se descarta 1 byte")
+                log("invalid RX header (checksum/SOP) at offset $i — discarding 1 byte")
                 i += 1
                 continue
             }
@@ -204,7 +204,7 @@ class Iap2Session(private val link: RfcommLink, private val log: (String) -> Uni
         if ((ctrl and Iap2Link.CTRL_SYN) != 0) {
             val peer = Iap2Link.decodeLsp(payload)
             if (peer == null) {
-                log("RX SYN payload inválido")
+                log("invalid RX SYN payload")
                 return
             }
             log("RX SYN peer: maxOut=${peer.maxOutgoing} maxLen=${peer.maxLen} " +
@@ -235,7 +235,7 @@ class Iap2Session(private val link: RfcommLink, private val log: (String) -> Uni
         }
         if ((ctrl and Iap2Link.CTRL_EAK) != 0 && payload.isNotEmpty()) {
             val nums = payload.joinToString(",") { Iap2Link.hex2(it.toInt()) }
-            log("RX EAK nums=[$nums] (retransmisión simplificada: RFCOMM ya es confiable)")
+            log("RX EAK nums=[$nums] (simplified retransmission: RFCOMM is already reliable)")
         }
         // DATA: cualquier paquete con payload que no sea EAK (SYN/RST ya retornaron arriba).
         // Acepta control 0x00 (data pura: orangecar/ESP32) y 0x40 (ACK|data: skill);
@@ -272,7 +272,7 @@ class Iap2Session(private val link: RfcommLink, private val log: (String) -> Uni
         }
         if (d > 1) {
             log("RX DATA fuera de secuencia (seq=${Iap2Link.hex2(hdr.seq)}, " +
-                "último rcv=${Iap2Link.hex2(lastReceivedPsn)}) — EAK simplificado no enviado")
+                "last rcv=${Iap2Link.hex2(lastReceivedPsn)}) — simplified EAK not sent")
             return
         }
         lastReceivedPsn = hdr.seq

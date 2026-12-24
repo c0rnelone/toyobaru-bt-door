@@ -64,9 +64,9 @@ object FtDatagram {
 
     /** null si OK; motivo de rechazo si no. Comando SIN NUL: ≤55 chars. */
     fun validateCommand(cmd: String): String? {
-        if (cmd.isEmpty()) return "comando vacío"
+        if (cmd.isEmpty()) return "empty command"
         if (cmd.length + 1 > CMD_MAX_WITH_NUL) {
-            return "comando+NUL = ${cmd.length + 1} > $CMD_MAX_WITH_NUL (máx 55 chars)"
+            return "command+NUL = ${cmd.length + 1} > $CMD_MAX_WITH_NUL (max 55 chars)"
         }
         if (cmd.any { it.code > 0x7F }) return "comando debe ser ASCII"
         return null

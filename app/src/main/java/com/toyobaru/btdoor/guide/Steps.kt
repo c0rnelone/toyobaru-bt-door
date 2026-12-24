@@ -1,25 +1,25 @@
 package com.toyobaru.btdoor.guide
 
 /**
- * Definición de los pasos del asistente + textos guía (español).
+ * Definición de los pasos del asistente + textos guía (en inglés para la UI).
  * Los checks referenciados aquí deben existir en el layout como cb_<paso>_<item>.
  */
 object Steps {
 
     fun defs(): List<StepMeta> = listOf(
-        StepMeta("prep", "Preparación y seguridad", ReqMode.ALL,
+        StepMeta("prep", "Preparation & safety", ReqMode.ALL,
             listOf("parada", "movil", "ramonly")),
-        StepMeta("pair", "Emparejar móvil ↔ radio", ReqMode.ALL,
+        StepMeta("pair", "Pair phone ↔ radio", ReqMode.ALL,
             listOf("pairing", "seleccion")),
-        StepMeta("canal", "Encontrar el canal de la radio", ReqMode.ANY,
+        StepMeta("canal", "Find the radio channel", ReqMode.ANY,
             listOf("conectado", "sin_resultado")),
-        StepMeta("sesion", "DETECT y sesión iAP2", ReqMode.ANY,
+        StepMeta("sesion", "DETECT and iAP2 session", ReqMode.ANY,
             listOf("normal", "sin_normal")),
-        StepMeta("exploit", "Exploit (cadena FT)", ReqMode.ALL,
+        StepMeta("exploit", "Exploit (FT chain)", ReqMode.ALL,
             listOf("seguro")),
-        StepMeta("post", "Oráculo y canal de vuelta (opcional)", ReqMode.NONE,
+        StepMeta("post", "Oracle and return channel (optional)", ReqMode.NONE,
             emptyList()),
-        StepMeta("cierre", "Evidencia y cierre", ReqMode.NONE,
+        StepMeta("cierre", "Evidence and wrap-up", ReqMode.NONE,
             emptyList())
     )
 
@@ -34,63 +34,63 @@ object Steps {
     )
 
     val INSTR: Map<String, String> = mapOf(
-        "prep" to """Antes de tocar nada, confirma esto:
+        "prep" to """Before touching anything, confirm this:
 
-• Coche PARADO o banco de pruebas — unidad propia solamente.
-• Contacto ON (ACC), motor parado: la radio debe estar encendida y respondiendo.
-• El exploit es RAM-only: si falla, la radio queda ~3 min apagada y se recupera sola. Esta app NUNCA flashea nada.
-• Regla de oro: dejar persistencia (paso 6) exige antes un backup completo VERIFICADO de ESA unidad.""",
+• Car PARKED or test bench — your own unit only.
+• Ignition ON (ACC), engine off: the radio must be powered and responding.
+• The exploit is RAM-only: if it fails, the radio stays off for ~3 min and recovers by itself. This app NEVER flashes anything.
+• Golden rule: leaving persistence (step 6) requires a VERIFIED full backup of THAT unit first.""",
 
-        "pair" to """1. En la radio: Ajustes → Bluetooth. Si no está emparejada, activa la visibilidad.
-2. En el móvil: «Abrir ajustes BT» y empareja con la radio (el nombre suele ser GR86 / Subaru / Toyota; el PIN habitual es 0000/1234 o el que muestre la pantalla).
-3. Acepta el emparejamiento en las dos pantallas y vuelve aquí: «Actualizar pareados» y selecciona la radio en la lista.""",
+        "pair" to """1. On the radio: Settings → Bluetooth. If not bonded yet, enable visibility.
+2. On the phone: "Open BT settings" and pair with the radio (the name is usually GR86 / Subaru / Toyota; the PIN is usually 0000/1234 or whatever the screen shows).
+3. Accept pairing on both screens and come back here: "Refresh bonded" and select the radio in the list.""",
 
-        "canal" to """La radio Denso probablemente NO expone los UUIDs iAP2 estándar (gap #1 conocido): la app prueba candidatos uno a uno.
+        "canal" to """The Denso radio probably does NOT expose the standard iAP2 UUIDs (known gap #1): the app tries candidates one by one.
 
-A) «Sonda UUIDs» — intenta cada UUID y registra OK/fail en el log. Si alguno dice OK, anótalo y usa «Conectar con UUID ganador».
-B) «Escucha …cacaff / …cafe» — si la radio inicia la conexión hacia el móvil, esta se acepta sola y el estado pasa a «conectado».
+A) "UUID probe" — tries each UUID and logs OK/fail in the log. If any says OK, note it and use "Connect with winning UUID".
+B) "Listen …cacaff / …cafe" — if the radio initiates the connection toward the phone, it is accepted automatically and the state goes to "connected".
 
-Estado «conectado» = canal encontrado. Si nada funciona, es evidencia válida (gaps #1/#3): marca la segunda casilla y continúa documentando.""",
+State "connected" = channel found. If nothing works, that is valid evidence (gaps #1/#3): check the second box and keep documenting.""",
 
-        "sesion" to """1. Prueba cruda: «Enviar DETECT» (FF 55 02 00 EE 10). Mira el log: si la radio responde (línea RX), el framing crudo funciona.
-2. Sesión estructurada: «Iniciar sesión». Por defecto la app ESPERA el DETECT de la radio y lo hace eco una vez; si la radio no lo envía, marca «El móvil envía DETECT».
-3. Esperado: DETECT → NEGOTIATE → NORMAL. NORMAL = enlace listo para FileTransfer.
+        "sesion" to """1. Raw probe: "Send DETECT" (FF 55 02 00 EE 10). Watch the log: if the radio responds (RX line), raw framing works.
+2. Structured session: "Start session". By default the app WAITS for the DETECT from the radio and echoes it once; if the radio does not send it, check "Phone sends DETECT".
+3. Expected: DETECT → NEGOTIATE → NORMAL. NORMAL = link ready for FileTransfer.
 
-Si no llega a NORMAL: registra RX/TX (log) y consulta el DLT si tienes acceso — es evidencia válida (gaps #3/#4). El byte de control DATA (avanzado) se arbitra en fase C: prueba 40 primero, luego 00.""",
+If NORMAL is not reached: log RX/TX and check the DLT if you have access — valid evidence (gaps #3/#4). The DATA control byte (advanced) is arbitrated in phase C: try 40 first, then 00.""",
 
-        "exploit" to """Solo si la sesión llegó a NORMAL.
+        "exploit" to """Only if the session reached NORMAL.
 
-1. Comando: el preset «sshd root» abre SSH en el puerto 5657; «marker» e «id» crean ficheros de evidencia inofensivos. Texto libre ≤55 caracteres.
-2. «Ejecutar cadena FT»: grooming (~200 records) + hasta N intentos. El disparo es A CIEGAS (no hay readback por el wire): comprueba con el oráculo (paso 6) o con el DLT.
-3. Si tras todos los intentos no ocurre nada: la adyacencia de heap no convergió (gap #7) — sube los intentos en opciones avanzadas y reintenta.""",
+1. Command: the "sshd root" preset opens SSH on port 5657; "marker" and "id" create harmless evidence files. Free text ≤55 characters.
+2. "Run FT chain": grooming (~200 records) + up to N attempts. The trigger is BLIND (no readback over the wire): verify with the oracle (step 6) or with the DLT.
+3. If nothing happens after all attempts: heap adjacency did not converge (gap #7) — raise attempts in advanced options and retry.""",
 
-        "post" to """Opcional — solo si el exploit disparó y quieres un canal de vuelta de la radio al móvil:
+        "post" to """Optional — only if the exploit fired and you want a return channel from the radio to the phone:
 
-1. Activa el hotspot del móvil; introduce aquí SSID y PSK.
-2. «Generar rounds»: scripts wifi-join en system() de ≤55 caracteres — Envíalos desde el paso 5 uno a uno (el re-trigger en la misma sesión viva es [GAP banco E.4]).
-3. «Generar setup.sh» con tu pubkey + «Servidor ON»: la app sirve en el puerto indicado; cada petición HTTP de la radio = prueba de canal de vuelta end-to-end (oráculo).
-4. Si la radio entra en el hotspot: SSH desde el móvil → ssh root@<IP-de-la-radio> -p 5657.
+1. Enable the phone hotspot; enter SSID and PSK here.
+2. "Generate rounds": wifi-join scripts for system() of ≤55 characters — send them from step 5 one by one (re-trigger in the same live session is [bench GAP E.4]).
+3. "Generate setup.sh" with your pubkey + "Server ON": the app serves on the given port; each HTTP request from the radio = end-to-end return-channel proof (oracle).
+4. If the radio joins the hotspot: SSH from the phone → ssh root@<radio-IP> -p 5657.
 
-Regla de oro: setup.sh deja persistencia — solo con backup verificado previo de ESA unidad.""",
+Golden rule: setup.sh leaves persistence — only with a prior verified backup of THAT unit.""",
 
-        "cierre" to """Documenta la evidencia de esta sesión antes de cerrar:
+        "cierre" to """Document the evidence from this session before closing:
 
-• UUID/canal ganador (si lo hubo)
-• DETECT RX: sí/no
-• Estados de sesión alcanzados
-• Intentos usados y resultado del exploit
-• Aciertos del oráculo (peticiones HTTP de la radio)
+• Winning UUID/channel (if any)
+• DETECT RX: yes/no
+• Session states reached
+• Attempts used and exploit result
+• Oracle hits (HTTP requests from the radio)
 
-Usa «Copiar log» (abajo) y pégalo en las notas del proyecto. Si lograste root: recuerda — la persistencia solo con backup verificado previo."""
+Use "Copy log" (below) and paste it into the project notes. If you got root: remember — persistence only with a prior verified backup."""
     )
 
     val HINT: Map<String, String> = mapOf(
-        "prep" to "Si no puedes confirmar el primer punto, no continúes: no se experimenta en marcha.",
-        "pair" to "La radio solo aparece si está emparejada. Si no la ves: activa visibilidad en la radio y reintenta «Actualizar pareados».",
-        "canal" to "Empieza por «Sonda UUIDs». Si todo falla, prueba el modo escucha (la radio debe iniciar la conexión).",
-        "sesion" to "Sin RX al DETECT → la radio puede usar encapsulado HID (gap #3): registra la evidencia, no fuerces.",
-        "exploit" to "El disparo es a ciegas: tras «DISPARADO» verifica con el oráculo (paso 6) o con el DLT.",
-        "post" to "Cada petición HTTP que haga la radio a este servidor = prueba de canal de vuelta end-to-end.",
-        "cierre" to "«Copiar log» y pégalo en las notas del proyecto (plan de banco BT, fases B-G)."
+        "prep" to "If you cannot confirm the first point, do not continue: no experimenting while driving.",
+        "pair" to "The radio only shows up if bonded. If you do not see it: enable visibility on the radio and retry \"Refresh bonded\".",
+        "canal" to "Start with \"UUID probe\". If everything fails, try listen mode (the radio must initiate).",
+        "sesion" to "No RX to DETECT → the radio may use HID encapsulation (gap #3): log the evidence, do not force it.",
+        "exploit" to "The trigger is blind: after \"FIRED\" verify with the oracle (step 6) or with the DLT.",
+        "post" to "Each HTTP request the radio makes to this server = end-to-end return-channel proof.",
+        "cierre" to "\"Copy log\" and paste it into the project notes (BT bench plan, phases B-G)."
     )
 }

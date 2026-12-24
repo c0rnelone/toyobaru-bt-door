@@ -40,7 +40,7 @@ class RfcommLink(private val ctx: Context, private val log: (String) -> Unit) {
             startReadLoop(s.inputStream)
             true
         } catch (t: Throwable) {
-            if (!quiet) log("connectUuid($uuid) falló: ${t.javaClass.simpleName}: ${t.message}")
+            if (!quiet) log("connectUuid($uuid) failed: ${t.javaClass.simpleName}: ${t.message}")
             false
         }
     }
@@ -67,7 +67,7 @@ class RfcommLink(private val ctx: Context, private val log: (String) -> Unit) {
             val extra = if (Build.VERSION.SDK_INT >= 28) {
                 " — prueba: adb shell settings put global hidden_api_policy 1"
             } else ""
-            log("connectChannel($channel) falló: ${t.javaClass.simpleName}: ${t.message}$extra")
+            log("connectChannel($channel) failed: ${t.javaClass.simpleName}: ${t.message}$extra")
             false
         }
     }
@@ -79,20 +79,20 @@ class RfcommLink(private val ctx: Context, private val log: (String) -> Unit) {
             val ad = BtHelpers.adapter(ctx) ?: throw IllegalStateException("sin adaptador BT")
             val srv = ad.listenUsingRfcommWithServiceRecord(name, uuid)
             serverSocket = srv
-            log("Escuchando '$name' ($uuid)… (la HU conectaría a este registro)")
+            log("Listening '$name' ($uuid)… (the HU would connect to this record)")
             Thread {
                 try {
                     val s = srv.accept()
                     socket = s
-                    log("Conexión entrante aceptada: ${s.remoteDevice.address}")
+                    log("Incoming connection accepted: ${s.remoteDevice.address}")
                     startReadLoop(s.inputStream)
                 } catch (t: Throwable) {
-                    log("accept falló: ${t.javaClass.simpleName}: ${t.message}")
+                    log("accept failed: ${t.javaClass.simpleName}: ${t.message}")
                 }
             }.apply { isDaemon = true; start() }
             true
         } catch (t: Throwable) {
-            log("listen($uuid) falló: ${t.javaClass.simpleName}: ${t.message}")
+            log("listen($uuid) failed: ${t.javaClass.simpleName}: ${t.message}")
             false
         }
     }
@@ -144,7 +144,7 @@ class RfcommLink(private val ctx: Context, private val log: (String) -> Unit) {
             s.outputStream.flush()
             true
         } catch (t: Throwable) {
-            log("send falló: ${t.javaClass.simpleName}: ${t.message}")
+            log("send failed: ${t.javaClass.simpleName}: ${t.message}")
             false
         }
     }

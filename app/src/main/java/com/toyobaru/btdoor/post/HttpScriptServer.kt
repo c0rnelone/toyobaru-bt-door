@@ -45,10 +45,10 @@ class HttpScriptServer(private val log: (String) -> Unit) {
                     }
                 }
             }.apply { isDaemon = true; start() }
-            log("HTTP server en :$boundPort — oráculo: cada GET de la HU = canal de vuelta vivo")
+            log("HTTP server on :$boundPort — oracle: each GET from the HU = live return channel")
             true
         } catch (t: Throwable) {
-            log("HttpServer start falló: ${t.javaClass.simpleName}: ${t.message}")
+            log("HttpServer start failed: ${t.javaClass.simpleName}: ${t.message}")
             false
         }
     }

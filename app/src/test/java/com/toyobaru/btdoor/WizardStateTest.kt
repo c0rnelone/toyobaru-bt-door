@@ -21,7 +21,7 @@ class WizardStateTest {
         assertEquals(0, w.index)
         assertEquals(StepStatus.ACTIVE, w.status("a"))
         assertEquals(StepStatus.PENDING, w.status("b"))
-        assertEquals("Paso 1 de 3 — Paso A", w.progressLabel())
+        assertEquals("Step 1 of 3 — Paso A", w.progressLabel())
         assertEquals(1f / 3f, w.progressFraction(), 1e-4f)
         assertFalse(w.isFirst.not())
         assertTrue(w.isFirst)

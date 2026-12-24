@@ -32,7 +32,7 @@ object ScriptGen {
     )
 
     fun checkCmd(cmd: String): String? {
-        if (cmd.isEmpty()) return "vacío"
+        if (cmd.isEmpty()) return "empty"
         if (cmd.length > CMD_MAX) return "${cmd.length} chars > $CMD_MAX"
         if (cmd.any { it.code > 0x7F }) return "no ASCII"
         return null
@@ -69,14 +69,14 @@ object ScriptGen {
     }
 
     fun validatePubkey(pk: String): String? {
-        if (pk.isEmpty()) return "vacía"
+        if (pk.isEmpty()) return "empty"
         if (!pk.startsWith("ssh-") && !pk.startsWith("ecdsa-")) {
             return "debe empezar por ssh-* / ecdsa-*"
         }
         if (pk.contains('\n') || pk.contains('\r') || pk.contains('\'') ||
             pk.contains('"') || pk.contains('\\')
         ) {
-            return "contiene caracteres prohibidos (salto de línea/comillas/backslash)"
+            return "contains forbidden characters (newline/quotes/backslash)"
         }
         if (pk.split(" ").size < 2) return "formato: <tipo> <clave> [comentario]"
         return null
@@ -91,7 +91,7 @@ object ScriptGen {
      * re-insert ~15 s en vez de iptables one-shot.
      */
     fun setupSh(cfg: WifiConfig, pubkey: String): String {
-        validatePubkey(pubkey)?.let { throw IllegalArgumentException("pubkey inválida: $it") }
+        validatePubkey(pubkey)?.let { throw IllegalArgumentException("invalid pubkey: $it") }
         return """#!/bin/sh
 # BT Door setup.sh — live-door PERSISTENTE (generado por la app)
 # Regla de oro: backup full verificado ANTES de ejecutar esta ruta.

@@ -27,7 +27,7 @@ class WizardState(steps: List<StepMeta>) {
         private set
 
     init {
-        require(steps.isNotEmpty()) { "wizard con 0 pasos" }
+        require(steps.isNotEmpty()) { "wizard with 0 steps" }
         for (s in steps) {
             checked[s.id] = HashSet()
             status[s.id] = StepStatus.PENDING
@@ -92,7 +92,7 @@ class WizardState(steps: List<StepMeta>) {
     }
 
     fun progressLabel(): String =
-        "Paso ${index + 1} de ${stepsList.size} — ${current.title}"
+        "Step ${index + 1} of ${stepsList.size} — ${current.title}"
 
     fun progressFraction(): Float = (index + 1).toFloat() / stepsList.size
 

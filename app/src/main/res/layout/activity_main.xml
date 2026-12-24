@@ -14,7 +14,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="BT Door — asistente de experimento BT"
+            android:text="BT Door — BT experiment wizard"
             android:textStyle="bold"
             android:textSize="17sp" />
 
@@ -22,7 +22,7 @@
             android:id="@+id/tv_progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Paso 1"
+            android:text="Step 1"
             android:textStyle="bold"
             android:textSize="14sp"
             android:paddingTop="4dp" />
@@ -53,7 +53,7 @@
                 android:id="@+id/st_prep"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⬜ Pendiente"
+                android:text="⬜ Pending"
                 android:textStyle="bold"
                 android:textSize="13sp"
                 android:paddingTop="8dp" />
@@ -71,21 +71,21 @@
                 android:id="@+id/cb_prep_parada"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Coche parado / banco, contacto ON (ACC), motor parado"
+                android:text="Car parked / bench, ignition ON (ACC), engine off"
                 android:textSize="13sp" />
 
             <CheckBox
                 android:id="@+id/cb_prep_movil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Móvil cerca de la radio y con batería"
+                android:text="Phone near the radio and with battery"
                 android:textSize="13sp" />
 
             <CheckBox
                 android:id="@+id/cb_prep_ramonly"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Entiendo: RAM-only, la app nunca flashea, sin persistencia sin backup"
+                android:text="I understand: RAM-only, the app never flashes, no persistence without backup"
                 android:textSize="13sp" />
 
             <TextView
@@ -109,7 +109,7 @@
                 android:id="@+id/st_pair"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⬜ Pendiente"
+                android:text="⬜ Pending"
                 android:textStyle="bold"
                 android:textSize="13sp"
                 android:paddingTop="8dp" />
@@ -127,14 +127,14 @@
                 android:id="@+id/cb_pair_pairing"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Emparejado en móvil y radio (aceptado en las dos pantallas)"
+                android:text="Paired on phone and radio (accepted on both screens)"
                 android:textSize="13sp" />
 
             <CheckBox
                 android:id="@+id/cb_pair_seleccion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Radio seleccionada en la lista (automático al seleccionar)"
+                android:text="Radio selected in the list (automatic on selection)"
                 android:textSize="13sp" />
 
             <Spinner
@@ -153,7 +153,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Abrir ajustes BT"
+                    android:text="Open BT settings"
                     android:textSize="11sp" />
 
                 <Button
@@ -161,7 +161,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Actualizar pareados"
+                    android:text="Refresh bonded"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -186,7 +186,7 @@
                 android:id="@+id/st_canal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⬜ Pendiente"
+                android:text="⬜ Pending"
                 android:textStyle="bold"
                 android:textSize="13sp"
                 android:paddingTop="8dp" />
@@ -204,13 +204,13 @@
                 android:id="@+id/btn_probe_uuids"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔎 Sonda UUIDs (recomendado primero)" />
+                android:text="🔎 UUID probe (try first)" />
 
             <Button
                 android:id="@+id/btn_connect_winner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Conectar con UUID ganador"
+                android:text="Connect with winning UUID"
                 android:visibility="gone" />
 
             <LinearLayout
@@ -223,7 +223,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Escucha …cacaff"
+                    android:text="Listen …cacaff"
                     android:textSize="11sp" />
 
                 <Button
@@ -231,7 +231,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Escucha …cafe"
+                    android:text="Listen …cafe"
                     android:textSize="11sp" />
 
                 <Button
@@ -239,7 +239,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Desconectar"
+                    android:text="Disconnect"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -247,7 +247,7 @@
                 android:id="@+id/tv_conn_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="desconectado"
+                android:text="disconnected"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -255,21 +255,21 @@
                 android:id="@+id/cb_canal_conectado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Canal conectado (el estado pone «conectado» — automático)"
+                android:text="Channel connected (status shows connected — automatic)"
                 android:textSize="13sp" />
 
             <CheckBox
                 android:id="@+id/cb_canal_sin_resultado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Sondeado/escuchado sin resultado — evidencia registrada en el log"
+                android:text="Probed/listened with no result — evidence logged"
                 android:textSize="13sp" />
 
             <Button
                 android:id="@+id/btn_adv_canal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⚙ Opciones avanzadas"
+                android:text="⚙ Advanced options"
                 android:textSize="11sp" />
 
             <LinearLayout
@@ -283,7 +283,7 @@
                     android:id="@+id/et_custom_uuids"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="UUIDs custom (separados por coma)"
+                    android:hint="Custom UUIDs (comma separated)"
                     android:textSize="12sp"
                     android:inputType="text" />
 
@@ -297,7 +297,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:hint="Canal RFCOMM"
+                        android:hint="RFCOMM channel"
                         android:inputType="number"
                         android:textSize="12sp" />
 
@@ -306,14 +306,14 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Conectar canal"
+                        android:text="Connect channel"
                         android:textSize="11sp" />
                 </LinearLayout>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="La conexión por canal numérico usa una API oculta de Android: solo en teléfono de pruebas con «adb shell settings put global hidden_api_policy 1» (nunca distribuir así)."
+                    android:text="Numeric-channel connection uses a hidden Android API: only on a test phone with adb shell settings put global hidden_api_policy 1 (never distribute that way)."
                     android:textSize="10sp"
                     android:textStyle="italic" />
             </LinearLayout>
@@ -339,7 +339,7 @@
                 android:id="@+id/st_sesion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⬜ Pendiente"
+                android:text="⬜ Pending"
                 android:textStyle="bold"
                 android:textSize="13sp"
                 android:paddingTop="8dp" />
@@ -357,7 +357,7 @@
                 android:id="@+id/btn_send_detect"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Enviar DETECT (FF 55 02 00 EE 10)"
+                android:text="Send DETECT (FF 55 02 00 EE 10)"
                 android:textSize="12sp" />
 
             <LinearLayout
@@ -370,7 +370,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Iniciar sesión"
+                    android:text="Start session"
                     android:textSize="11sp" />
 
                 <Button
@@ -378,7 +378,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Parar sesión"
+                    android:text="Stop session"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -386,14 +386,14 @@
                 android:id="@+id/cb_initiate_detect"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="El móvil envía DETECT (márcalo si la radio no lo envía)"
+                android:text="Phone sends DETECT (check if the radio does not send it)"
                 android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tv_session_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="sesión: IDLE"
+                android:text="session: IDLE"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -401,21 +401,21 @@
                 android:id="@+id/cb_sesion_normal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Sesión alcanzó NORMAL (automático)"
+                android:text="Session reached NORMAL (automatic)"
                 android:textSize="13sp" />
 
             <CheckBox
                 android:id="@+id/cb_sesion_sin_normal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="DETECT/sesión probados sin llegar a NORMAL — RX registrado"
+                android:text="DETECT/session tried without reaching NORMAL — RX logged"
                 android:textSize="13sp" />
 
             <Button
                 android:id="@+id/btn_adv_sesion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⚙ Opciones avanzadas"
+                android:text="⚙ Advanced options"
                 android:textSize="11sp" />
 
             <LinearLayout
@@ -435,7 +435,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:hint="hex crudo TX (p. ej. FF 55 02 00 EE 10)"
+                        android:hint="raw TX hex (e.g. FF 55 02 00 EE 10)"
                         android:textSize="12sp"
                         android:fontFamily="monospace"
                         android:inputType="text" />
@@ -444,7 +444,7 @@
                         android:id="@+id/btn_send_hex"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Enviar"
+                        android:text="Send"
                         android:textSize="11sp" />
                 </LinearLayout>
 
@@ -452,7 +452,7 @@
                     android:id="@+id/et_datactrl"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="DATA ctrl hex: 40=ACK|data (skill) · 00=data pura (orangecar/ESP32) — arbitraje fase C"
+                    android:hint="DATA ctrl hex: 40=ACK|data (skill) · 00=pure data (orangecar/ESP32) — phase C arbitration"
                     android:text="40"
                     android:textSize="12sp"
                     android:fontFamily="monospace"
@@ -480,7 +480,7 @@
                 android:id="@+id/st_exploit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⬜ Pendiente"
+                android:text="⬜ Pending"
                 android:textStyle="bold"
                 android:textSize="13sp"
                 android:paddingTop="8dp" />
@@ -488,7 +488,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⚠ RAM-only — unidad propia y parada. Sin persistencia sin backup verificado."
+                android:text="⚠ RAM-only — own unit and parked. No persistence without verified backup."
                 android:textStyle="bold"
                 android:textSize="12sp"
                 android:paddingTop="4dp" />
@@ -520,7 +520,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="marker (inofensivo)"
+                    android:text="marker (harmless)"
                     android:textSize="10sp" />
 
                 <Button
@@ -528,7 +528,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="id &gt; fichero"
+                    android:text="id &gt; file"
                     android:textSize="10sp" />
             </LinearLayout>
 
@@ -536,7 +536,7 @@
                 android:id="@+id/et_command"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="comando system() ≤55 caracteres"
+                android:hint="system() command ≤55 characters"
                 android:textSize="12sp"
                 android:fontFamily="monospace"
                 android:inputType="text" />
@@ -545,14 +545,14 @@
                 android:id="@+id/cb_exploit_seguro"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Confirmado: unidad propia, coche parado, RAM-only"
+                android:text="Confirmed: own unit, car parked, RAM-only"
                 android:textSize="13sp" />
 
             <Button
                 android:id="@+id/btn_run_exploit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🚀 Ejecutar cadena FT" />
+                android:text="🚀 Run FT chain" />
 
             <TextView
                 android:id="@+id/tv_exploit_status"
@@ -566,7 +566,7 @@
                 android:id="@+id/btn_adv_expl"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⚙ Opciones avanzadas"
+                android:text="⚙ Advanced options"
                 android:textSize="11sp" />
 
             <LinearLayout
@@ -607,7 +607,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:hint="intentos"
+                        android:hint="attempts"
                         android:text="3"
                         android:inputType="number"
                         android:textSize="12sp" />
@@ -616,7 +616,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Unidad EU: verifica offsets/prelink antes (fase banco). Intentos: en unidad real prueba 10 primero (adyacencia ~45% por intento con logging OFF)."
+                    android:text="EU unit: verify offsets/prelink first (bench phase). Attempts: on a real unit try 10 first (adjacency ~45% per attempt with logging OFF)."
                     android:textSize="10sp"
                     android:textStyle="italic" />
             </LinearLayout>
@@ -642,7 +642,7 @@
                 android:id="@+id/st_post"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⬜ Pendiente"
+                android:text="⬜ Pending"
                 android:textStyle="bold"
                 android:textSize="13sp"
                 android:paddingTop="8dp" />
@@ -660,14 +660,14 @@
                 android:id="@+id/tv_phone_ips"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="IPs del teléfono: —"
+                android:text="Phone IPs: —"
                 android:textSize="12sp" />
 
             <EditText
                 android:id="@+id/et_ssid"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="SSID del hotspot del móvil"
+                android:hint="Phone hotspot SSID"
                 android:textSize="12sp"
                 android:inputType="text" />
 
@@ -675,7 +675,7 @@
                 android:id="@+id/et_psk"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="PSK del hotspot"
+                android:hint="Hotspot PSK"
                 android:textSize="12sp"
                 android:inputType="textPassword" />
 
@@ -683,7 +683,7 @@
                 android:id="@+id/btn_gen_rounds"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Generar rounds wifi-join (≤55)"
+                android:text="Generate wifi-join rounds (≤55)"
                 android:textSize="12sp" />
 
             <TextView
@@ -708,7 +708,7 @@
                 android:id="@+id/btn_gen_setup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Generar setup.sh (live-door)"
+                android:text="Generate setup.sh (live-door)"
                 android:textSize="12sp" />
 
             <TextView
@@ -730,7 +730,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:hint="puerto HTTP"
+                    android:hint="HTTP port"
                     android:text="8000"
                     android:inputType="number"
                     android:textSize="12sp" />
@@ -740,7 +740,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Servidor ON"
+                    android:text="Server ON"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -757,14 +757,14 @@
                 android:id="@+id/cb_post_backup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Entiendo: live-door (persistencia) SOLO con backup verificado previo de ESA unidad"
+                android:text="I understand: live-door (persistence) ONLY with a prior verified backup of THAT unit"
                 android:textSize="12sp" />
 
             <Button
                 android:id="@+id/btn_adv_post"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⚙ Opciones avanzadas"
+                android:text="⚙ Advanced options"
                 android:textSize="11sp" />
 
             <LinearLayout
@@ -778,7 +778,7 @@
                     android:id="@+id/et_iface"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="iface WiFi de la radio"
+                    android:hint="radio WiFi iface"
                     android:text="mlan0"
                     android:textSize="12sp"
                     android:fontFamily="monospace"
@@ -806,7 +806,7 @@
                 android:id="@+id/st_cierre"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="⬜ Pendiente"
+                android:text="⬜ Pending"
                 android:textStyle="bold"
                 android:textSize="13sp"
                 android:paddingTop="8dp" />
@@ -824,7 +824,7 @@
                 android:id="@+id/cb_cierre_done"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Evidencia registrada (UUID, DETECT RX, estados, intentos, oráculo)"
+                android:text="Evidence logged (UUID, DETECT RX, states, attempts, oracle)"
                 android:textSize="13sp" />
 
             <TextView
@@ -854,7 +854,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="◀ Anterior"
+                android:text="◀ Back"
                 android:textSize="12sp" />
 
             <Button
@@ -862,7 +862,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
-                android:text="Siguiente ▶"
+                android:text="Next ▶"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -871,7 +871,7 @@
             android:id="@+id/btn_log_toggle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Ver log ▼"
+            android:text="View log ▼"
             android:textSize="12sp" />
 
         <LinearLayout
@@ -891,7 +891,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Copiar log"
+                    android:text="Copy log"
                     android:textSize="11sp" />
 
                 <Button
@@ -899,7 +899,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Limpiar log"
+                    android:text="Clear log"
                     android:textSize="11sp" />
             </LinearLayout>
 
